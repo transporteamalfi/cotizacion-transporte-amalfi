@@ -3,476 +3,767 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transporte Empresarial Amalfi - Solicitud de Cotización</title>
+    <title>Transporte Empresarial Amalfi | Solicitud de Cotización</title>
+    <meta name="description" content="Solicite su cotización de transporte con Transporte Empresarial Amalfi. Servicios con salida desde el Gran Santo Domingo.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (window.tailwind) tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0A1A3A', 800: '#0E2550', 700: '#13306A' },
+                        amalfi: { blue: '#0066FF', 'blue-dark': '#0052CC', yellow: '#FFCC00' }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-        
-        body {
-            font-family: 'Poppins', sans-serif;
+        :root {
+            --navy: #0A1A3A;
+            --blue: #0066FF;
+            --blue-dark: #0052CC;
+            --yellow: #FFCC00;
+            --line: #DCE3EE;
+            --ink: #0F172A;
+            --muted: #64748B;
         }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 
-        /* Colores personalizados basados en el logo */
-        .bg-amalfi-blue { background-color: #0066FF; }
-        .text-amalfi-blue { color: #0066FF; }
-        .border-amalfi-blue { border-color: #0066FF; }
-        
-        .bg-amalfi-yellow { background-color: #FFCC00; }
-        .text-amalfi-yellow { color: #FFCC00; }
-        .border-amalfi-yellow { border-color: #FFCC00; }
+        /* Campos */
+        .label { display: block; font-size: .8rem; font-weight: 600; color: #334155; margin-bottom: .45rem; letter-spacing: .01em; }
+        .label .req { color: var(--blue); margin-left: 2px; }
+        .label .opt { color: var(--muted); font-weight: 500; }
+        .input {
+            width: 100%; padding: .8rem 1rem; border-radius: .75rem;
+            border: 1px solid var(--line); background: #fff; font-size: .95rem; color: var(--ink);
+            transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+        }
+        .input::placeholder { color: #A0AEC0; }
+        .input:hover { border-color: #C3CEDF; }
+        .input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 102, 255, .12); }
+        .input:disabled { background: #F4F6FA; color: #94A3B8; cursor: not-allowed; }
+        select.input {
+            appearance: none; -webkit-appearance: none; padding-right: 2.75rem; cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2364748B' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 1rem center;
+        }
+        select.input.time-sel { padding-left: .8rem; padding-right: 1.9rem; background-position: right .7rem center; }
+        .input-icon { position: relative; }
+        .input-icon > i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: .9rem; pointer-events: none; }
+        .input-icon > .input { padding-left: 2.6rem; }
 
+        /* Secciones */
+        .section { padding: 2rem 0; border-top: 1px solid #EEF2F7; }
+        .section:first-child { border-top: 0; padding-top: 0; }
+        .step {
+            width: 2rem; height: 2rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+            background: var(--navy); color: #fff; font-size: .8rem; font-weight: 700; flex-shrink: 0;
+        }
+        .section-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+        .section-sub { font-size: .85rem; color: var(--muted); }
+
+        /* Bloqueo del formulario */
+        #formBody { border: 0; margin: 0; padding: 0; min-width: 0; transition: opacity .35s ease, filter .35s ease; }
+        #formBody.is-locked { opacity: .4; filter: grayscale(.4); pointer-events: none; user-select: none; }
+
+        /* Avisos de zona */
+        .notice { display: none; border-radius: .9rem; padding: 1rem 1.1rem; font-size: .9rem; line-height: 1.5; }
+        .notice.show { display: flex; gap: .8rem; align-items: flex-start; animation: rise .3s ease-out; }
+        .notice i { margin-top: .2rem; }
+        .notice-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+        .notice-warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+        .notice-error { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+
+        /* Campo RNC */
+        .hidden-field { max-height: 0; opacity: 0; overflow: hidden; transition: all .4s ease-in-out; }
+        .visible-field { max-height: 320px; opacity: 1; margin-top: 1.25rem; }
+
+        /* Botón principal */
         .btn-primary {
-            background-color: #0066FF;
-            color: white;
-            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); color: #fff;
+            transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+            box-shadow: 0 10px 25px -10px rgba(0, 102, 255, .6);
         }
-        .btn-primary:hover {
-            background-color: #0052cc;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 6px rgba(0, 102, 255, 0.3);
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(0, 102, 255, .7); }
+        .btn-primary:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+        /* Hero */
+        .hero-pattern {
+            background-image:
+                linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent);
         }
 
-        /* Animación suave para el campo RNC */
-        .hidden-field {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.4s ease-in-out;
-        }
-        .visible-field {
-            max-height: 200px;
-            opacity: 1;
-            margin-top: 1rem;
-        }
+        details summary { list-style: none; cursor: pointer; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] .chev { transform: rotate(180deg); }
 
-        /* Animación para el modal */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .animate-bounce-in {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
+        input[type="checkbox"] { accent-color: var(--blue); }
+
+        @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+        .animate-pop { animation: pop .25s ease-out forwards; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-slate-50">
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <img src="Transparente_o_blanco-removebg-preview.png" alt="Logo TEA" class="h-12 w-auto object-contain">
-                <div class="hidden md:block">
-                    <h1 class="text-xl font-bold text-amalfi-blue leading-tight">TRANSP. EMPRESARIAL</h1>
-                    <h2 class="text-lg font-bold text-amalfi-blue leading-tight tracking-wider">AMALFI</h2>
+    <!-- Barra superior -->
+    <div class="bg-navy text-slate-300 text-xs">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
+            <span class="hidden sm:inline"><i class="fas fa-location-dot text-amalfi-yellow mr-1.5"></i> Salidas desde el Gran Santo Domingo y zonas aledañas</span>
+            <div class="flex items-center gap-5 ml-auto">
+                <a href="tel:18095603012" class="hover:text-white transition"><i class="fas fa-phone-alt mr-1.5"></i>(809) 560-3012</a>
+                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fab fa-whatsapp mr-1.5"></i>WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="Transparente_o_blanco-removebg-preview.png" alt="Logo Transporte Empresarial Amalfi" class="h-11 w-auto object-contain">
+                <div class="leading-none">
+                    <span class="block text-[11px] font-semibold tracking-[.2em] text-slate-500">TRANSPORTE EMPRESARIAL</span>
+                    <span class="block text-xl font-extrabold tracking-[.12em] text-navy mt-1">AMALFI</span>
                 </div>
-            </div>
-            <div class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
                 <a href="#" class="hover:text-amalfi-blue transition">Inicio</a>
-                <a href="#cotizar" class="text-amalfi-blue transition">Cotizar</a>
+                <a href="#cotizar" class="text-amalfi-blue">Cotizar</a>
                 <a href="#contacto" class="hover:text-amalfi-blue transition">Contacto</a>
+                <a href="#cotizar" class="ml-2 px-5 py-2.5 rounded-full bg-navy text-white hover:bg-navy-800 transition">Solicitar cotización</a>
             </div>
-            <button class="md:hidden text-amalfi-blue text-2xl">
+            <button id="menuBtn" type="button" class="md:hidden w-10 h-10 rounded-lg text-navy text-xl hover:bg-slate-100" aria-label="Abrir menú" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white">
+            <div class="px-4 py-3 flex flex-col text-sm font-semibold text-slate-700">
+                <a href="#" class="py-2.5">Inicio</a>
+                <a href="#cotizar" class="py-2.5 text-amalfi-blue">Cotizar</a>
+                <a href="#contacto" class="py-2.5">Contacto</a>
+            </div>
+        </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="relative bg-amalfi-blue text-white py-12 md:py-20">
-        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h1 class="text-3xl md:text-5xl font-bold mb-4">Solicita tu Cotización</h1>
-            <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto">Viaja seguro con Transporte Empresarial Amalfi. Completa el formulario y recibe tu presupuesto formal por correo.</p>
+    <!-- Encabezado -->
+    <header class="relative overflow-hidden bg-navy text-white">
+        <div class="absolute inset-0 opacity-[.12] bg-[url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-navy via-navy/95 to-[#0B3C9C]/90"></div>
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="relative max-w-6xl mx-auto px-4 pt-14 pb-28 md:pt-20 md:pb-36">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[.18em] uppercase text-amalfi-yellow">
+                    <span class="w-8 h-px bg-amalfi-yellow"></span> Transporte Empresarial Amalfi
+                </span>
+                <h1 class="mt-5 text-4xl md:text-[3.25rem] font-extrabold leading-[1.1] tracking-tight">Solicitud de cotización</h1>
+                <p class="mt-4 text-base md:text-lg text-slate-200 font-medium">Transporte de grupos y empresas, con la seriedad que su viaje merece.</p>
+                <p class="mt-2 text-sm md:text-base text-slate-400">Complete el formulario y recibirá su presupuesto formal por correo electrónico.</p>
+            </div>
         </div>
     </header>
 
-    <!-- Form Section -->
-    <main id="cotizar" class="container mx-auto px-4 -mt-10 relative z-20 mb-16">
-        <div class="bg-white rounded-xl shadow-xl p-6 md:p-10 border-t-4 border-amalfi-yellow">
-            
-            <form id="quoteForm" onsubmit="handleSubmit(event)">
-                
-                <div class="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <h3 class="text-lg font-bold text-gray-700 mb-3">Cobertura del servicio</h3>
-                    <div><label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1">Zona de recogida *</label>
-                            <select id="provincia" name="zona_recogida" required aria-describedby="aviso_cobertura" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                                <option value="" disabled selected>Seleccione su zona de recogida</option>
+    <!-- Formulario -->
+    <main id="cotizar" class="relative z-10 max-w-4xl mx-auto px-4 -mt-20 md:-mt-24 mb-20 scroll-mt-24">
+        <div class="bg-white rounded-2xl shadow-[0_30px_60px_-25px_rgba(10,26,58,.35)] border border-slate-200 overflow-hidden">
+            <div class="h-1.5 bg-gradient-to-r from-amalfi-blue via-amalfi-blue to-amalfi-yellow"></div>
+
+            <form id="quoteForm" class="p-6 md:p-10" novalidate>
+                <input type="hidden" name="_subject" value="Nueva solicitud de cotización - Transporte Amalfi">
+
+                <!-- 1. Zona de recogida -->
+                <section class="section" aria-labelledby="t-zona">
+                    <div class="flex items-start gap-3 mb-5">
+                        <span class="step">1</span>
+                        <div>
+                            <h2 id="t-zona" class="section-title">Zona de recogida</h2>
+                            <p class="section-sub">Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 md:p-6">
+                        <label for="zona_recogida" class="label">¿Desde dónde saldrá el servicio?<span class="req">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-location-dot"></i>
+                            <select id="zona_recogida" name="zona_recogida" required class="input">
+                                <option value="" disabled selected>Seleccione la zona de recogida</option>
                                 <optgroup label="Gran Santo Domingo">
-                                    <option value="Distrito Nacional">Distrito Nacional</option>
-                                    <option value="Santo Domingo Este">Santo Domingo Este</option>
-                                    <option value="Santo Domingo Norte">Santo Domingo Norte</option>
-                                    <option value="Santo Domingo Oeste">Santo Domingo Oeste</option>
-                                    <option value="Los Alcarrizos">Los Alcarrizos</option>
-                                    <option value="Pedro Brand">Pedro Brand</option>
-                                    <option value="San Antonio de Guerra">San Antonio de Guerra</option>
-                                    <option value="Boca Chica">Boca Chica</option>
+                                    <option data-tipo="gsd">Distrito Nacional</option>
+                                    <option data-tipo="gsd">Santo Domingo Este</option>
+                                    <option data-tipo="gsd">Santo Domingo Norte</option>
+                                    <option data-tipo="gsd">Santo Domingo Oeste</option>
+                                    <option data-tipo="gsd">Los Alcarrizos</option>
+                                    <option data-tipo="gsd">Pedro Brand</option>
+                                    <option data-tipo="gsd">San Antonio de Guerra</option>
+                                    <option data-tipo="gsd">Boca Chica</option>
                                 </optgroup>
-                                <optgroup label="Zona oeste — San Cristóbal">
-                                    <option value="Bajos de Haina">Bajos de Haina</option>
-                                    <option value="San Cristóbal">San Cristóbal</option>
-                                    <option value="Nigua">Nigua</option>
-                                    <option value="Villa Altagracia">Villa Altagracia (sujeto a confirmación)</option>
+                                <optgroup label="Zonas aledañas · Oeste">
+                                    <option data-tipo="aledana">Bajos de Haina</option>
+                                    <option data-tipo="aledana">San Cristóbal</option>
+                                    <option data-tipo="aledana">Nigua</option>
+                                    <option data-tipo="confirmar" value="Villa Altagracia">Villa Altagracia (sujeta a confirmación)</option>
                                 </optgroup>
-                                <optgroup label="Zona este — San Pedro de Macorís">
-                                    <option value="Juan Dolio">Juan Dolio</option>
-                                    <option value="Guayacanes">Guayacanes</option>
+                                <optgroup label="Zonas aledañas · Este">
+                                    <option data-tipo="aledana">Juan Dolio</option>
+                                    <option data-tipo="aledana">Guayacanes</option>
                                 </optgroup>
-                                <optgroup label="Zona norte — Monte Plata">
-                                    <option value="Yamasá">Yamasá</option>
-                                    <option value="Bayaguana">Bayaguana</option>
+                                <optgroup label="Zonas aledañas · Norte">
+                                    <option data-tipo="aledana">Yamasá</option>
+                                    <option data-tipo="aledana">Bayaguana</option>
                                 </optgroup>
-                                <option value="fuera_cobertura">Otra zona</option>
+                                <optgroup label="Fuera de cobertura">
+                                    <option data-tipo="fuera" value="Otra zona">Otra zona</option>
+                                </optgroup>
                             </select>
-                            <p id="aviso_cobertura" role="status" class="text-sm text-gray-600 mt-2">Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.</p>
-                            <a id="consulta_cobertura" class="hidden text-sm font-semibold text-amalfi-blue underline mt-2" href="https://wa.me/18099885237" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
-                            <input type="hidden" name="provincia_recogida" id="provincia_recogida_real">
                         </div>
-                </div>
+                        <input type="hidden" name="cobertura" id="cobertura">
 
-                <!-- Sección 1: Datos de Contacto -->
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2 flex items-center">
-                        <i class="fas fa-user-circle text-amalfi-blue mr-2"></i> Datos del Cliente
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Nombre -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Persona de Contacto</label>
-                            <input type="text" name="nombre" id="nombre_contacto" placeholder="Nombre completo" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                        <details class="mt-4 group">
+                            <summary class="inline-flex items-center gap-2 text-sm font-semibold text-amalfi-blue hover:text-amalfi-blue-dark">
+                                <i class="fas fa-map"></i> Ver zonas de cobertura <i class="fas fa-chevron-down chev text-xs transition-transform"></i>
+                            </summary>
+                            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white rounded-lg border border-slate-200 p-4">
+                                    <p class="font-bold text-navy mb-2">Gran Santo Domingo</p>
+                                    <p class="text-slate-600 leading-relaxed">Distrito Nacional, Santo Domingo Este, Santo Domingo Norte, Santo Domingo Oeste, Los Alcarrizos, Pedro Brand, San Antonio de Guerra y Boca Chica.</p>
+                                </div>
+                                <div class="bg-white rounded-lg border border-slate-200 p-4">
+                                    <p class="font-bold text-navy mb-2">Zonas aledañas</p>
+                                    <ul class="text-slate-600 space-y-1.5 leading-relaxed">
+                                        <li><span class="font-semibold text-slate-700">Oeste:</span> Bajos de Haina, San Cristóbal y Nigua. Villa Altagracia, sujeta a confirmación.</li>
+                                        <li><span class="font-semibold text-slate-700">Este:</span> Juan Dolio y Guayacanes.</li>
+                                        <li><span class="font-semibold text-slate-700">Norte:</span> Yamasá y Bayaguana.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="mt-4 space-y-3" aria-live="polite">
+                        <div id="avisoOk" class="notice notice-ok">
+                            <i class="fas fa-circle-check"></i>
+                            <div><strong>Zona dentro de cobertura.</strong> Continúe completando su solicitud.</div>
                         </div>
-                        <!-- Teléfono -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Teléfono de Contacto</label>
-                            <input type="tel" name="telefono" id="telefono" placeholder="(809) 000-0000" required autocomplete="tel" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                        <div id="avisoConfirmar" class="notice notice-warn">
+                            <i class="fas fa-circle-info"></i>
+                            <div><strong>Salida sujeta a confirmación.</strong> Puede enviar su solicitud; antes de cotizar confirmaremos la disponibilidad para Villa Altagracia.</div>
                         </div>
-                        <!-- Correo Electrónico -->
-                        <div class="md:col-span-2">
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Correo Electrónico (para enviar la cotización)</label>
-                            <div class="relative">
-                                <span class="absolute left-3 top-2.5 text-gray-400"><i class="fas fa-envelope"></i></span>
-                                <input type="email" name="email" id="email" placeholder="ejemplo@correo.com" required class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                        <div id="avisoFuera" class="notice notice-error">
+                            <i class="fas fa-circle-xmark"></i>
+                            <div>
+                                <strong>Zona fuera de cobertura.</strong> Nuestros servicios tienen salida únicamente desde el Gran Santo Domingo y las zonas aledañas indicadas, por lo que no es posible enviar esta solicitud.
+                                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="block mt-2 font-semibold underline underline-offset-2">¿Tiene alguna duda? Escríbanos por WhatsApp</a>
                             </div>
                         </div>
+                        <p id="avisoBloqueo" class="text-sm text-slate-500 flex items-center gap-2">
+                            <i class="fas fa-lock text-xs"></i> Seleccione su zona de recogida para habilitar el resto del formulario.
+                        </p>
                     </div>
-                </div>
+                </section>
 
-                <!-- Sección 2: Facturación (Lógica RNC) -->
-                <div class="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <div class="flex items-center justify-between">
-                        <label class="font-bold text-gray-700 flex items-center cursor-pointer">
-                            <input type="checkbox" name="requiere_factura" id="checkFactura" onchange="toggleRNC()" class="w-5 h-5 text-amalfi-blue rounded focus:ring-amalfi-blue mr-3">
-                            ¿Requiere Factura con Comprobante Fiscal? (Empresas)
-                        </label>
-                    </div>
+                <fieldset id="formBody" class="is-locked" disabled>
 
-                    <!-- Campos ocultos de RNC -->
-                    <div id="rncSection" class="hidden-field grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Nombre de la Empresa / Razón Social</label>
-                            <input type="text" name="empresa" id="nombre_empresa" placeholder="Nombre de la empresa" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                    <!-- 2. Datos del cliente -->
+                    <section class="section" aria-labelledby="t-cliente">
+                        <div class="flex items-start gap-3 mb-6">
+                            <span class="step">2</span>
+                            <div>
+                                <h2 id="t-cliente" class="section-title">Datos del cliente</h2>
+                                <p class="section-sub">Le enviaremos la cotización al correo que indique.</p>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">RNC (Registro Nacional de Contribuyentes)</label>
-                            <input type="text" name="rnc" id="rnc_numero" placeholder="Ej: 1-01-00000-0" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sección 3: Detalles del Viaje -->
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2 flex items-center">
-                        <i class="fas fa-bus text-amalfi-blue mr-2"></i> Detalles del Servicio
-                    </h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                        <!-- Pasajeros -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Cantidad Pasajeros</label>
-                            <input type="number" name="pasajeros" id="cantidad_pasajeros" min="1" placeholder="Ej: 15" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                        </div>
-<div><label for="tipo_servicio" class="block text-sm font-semibold text-gray-600 mb-1">Tipo de servicio *</label><select id="tipo_servicio" name="tipo_servicio" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="Solo ida">Solo ida</option><option value="Ida y vuelta el mismo día">Ida y vuelta el mismo día</option><option value="Ida y vuelta en fechas diferentes">Ida y vuelta en fechas diferentes</option><option value="Transporte recurrente o empresarial">Transporte recurrente o empresarial</option><option value="Servicio a disposición por horas">Servicio a disposición por horas</option></select></div><div><label for="motivo_viaje" class="block text-sm font-semibold text-gray-600 mb-1">Motivo del viaje *</label><select id="motivo_viaje" name="motivo_viaje" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="Excursión">Excursión</option><option value="Actividad empresarial">Actividad empresarial</option><option value="Actividad escolar o universitaria">Actividad escolar o universitaria</option><option value="Boda o evento privado">Boda o evento privado</option><option value="Actividad religiosa">Actividad religiosa</option><option value="Traslado al aeropuerto">Traslado al aeropuerto</option><option value="Traslado a hotel o resort">Traslado a hotel o resort</option><option value="Actividad familiar">Actividad familiar</option><option value="Transporte de empleados">Transporte de empleados</option><option value="Actividad deportiva">Actividad deportiva</option><option value="Otro">Otro</option></select></div><div><label for="equipaje" class="block text-sm font-semibold text-gray-600 mb-1">¿Viajará con equipaje? *</label><select id="equipaje" name="equipaje" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="No">No</option><option value="Sí, equipaje ligero">Sí, equipaje ligero</option><option value="Sí, maletas grandes">Sí, maletas grandes</option><option value="Sí, equipaje adicional o equipos">Sí, equipaje adicional o equipos</option></select></div><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="ida_vuelta" id="ida_vuelta">
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div id="otro_motivo_box" class="hidden"><div><label for="otro_motivo" class="block text-sm font-semibold text-gray-600 mb-1">Especifique el motivo</label><input id="otro_motivo" name="otro_motivo" type="text" placeholder="Describa el motivo del viaje"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div></div>
-                    <div><label for="carreton" class="block text-sm font-semibold text-gray-600 mb-1">¿Requiere carretón para equipaje extra? *</label><select id="carreton" name="carreton" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="No">No</option><option value="Si">Sí</option><option value="No estoy seguro">No estoy seguro</option></select></div></div>
-                    <!-- Fechas y Horas -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <!-- Inicio -->
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <h4 class="font-semibold text-amalfi-blue mb-3">Salida / Inicio</h4>
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="text-xs text-gray-500 uppercase">Fecha de Inicio</label>
-                                    <input type="date" name="fecha_inicio" id="fecha_inicio" required class="w-full px-3 py-2 rounded border border-gray-300">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nombre_contacto" class="label">Persona de contacto<span class="req">*</span></label>
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" name="nombre" id="nombre_contacto" placeholder="Nombre completo" required autocomplete="name" class="input">
                                 </div>
-                                <div>
-                                    <label class="text-xs text-gray-500 uppercase">Hora de Recogida</label>
-                                    <input type="time" name="hora_salida" id="hora_salida" required class="w-full px-3 py-2 rounded border border-gray-300">
+                            </div>
+                            <div>
+                                <label for="telefono" class="label">Teléfono de contacto<span class="req">*</span></label>
+                                <div class="input-icon">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" name="telefono" id="telefono" placeholder="(809) 000-0000" required autocomplete="tel" class="input">
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="email" class="label">Correo electrónico<span class="req">*</span></label>
+                                <div class="input-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" name="email" id="email" placeholder="ejemplo@correo.com" required autocomplete="email" class="input">
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Retorno -->
-                        <div id="retorno_box" class="bg-gray-50 p-4 rounded-lg">
-                            <h4 class="font-semibold text-amalfi-blue mb-3">Retorno / Conclusión</h4>
-                            <div class="space-y-3">
+                        <!-- Facturación -->
+                        <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="requiere_factura" id="checkFactura" value="Sí" class="w-5 h-5 mt-0.5 rounded">
+                                <span>
+                                    <span class="block font-semibold text-navy">Requiero factura con comprobante fiscal</span>
+                                    <span class="block text-sm text-slate-500">Para empresas e instituciones.</span>
+                                </span>
+                            </label>
+                            <div id="rncSection" class="hidden-field grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div>
-                                    <label class="text-xs text-gray-500 uppercase">Fecha de Conclusión</label>
-                                    <input type="date" name="fecha_conclusion" id="fecha_conclusion" required class="w-full px-3 py-2 rounded border border-gray-300">
+                                    <label for="nombre_empresa" class="label">Nombre de la empresa / razón social<span class="req">*</span></label>
+                                    <input type="text" name="empresa" id="nombre_empresa" placeholder="Nombre de la empresa" autocomplete="organization" class="input">
                                 </div>
                                 <div>
-                                    <label class="text-xs text-gray-500 uppercase">Hora de Retorno</label>
-                                    <input type="time" name="hora_retorno" id="hora_retorno" required class="w-full px-3 py-2 rounded border border-gray-300">
+                                    <label for="rnc_numero" class="label">RNC<span class="req">*</span></label>
+                                    <input type="text" name="rnc" id="rnc_numero" placeholder="Ej.: 1-01-00000-0" class="input">
                                 </div>
                             </div>
                         </div>
+                    </section>
+
+                    <!-- 3. Detalles del servicio -->
+                    <section class="section" aria-labelledby="t-servicio">
+                        <div class="flex items-start gap-3 mb-6">
+                            <span class="step">3</span>
+                            <div>
+                                <h2 id="t-servicio" class="section-title">Detalles del servicio</h2>
+                                <p class="section-sub">Cuéntenos cómo será su viaje.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cantidad_pasajeros" class="label">Cantidad de pasajeros<span class="req">*</span></label>
+                                <div class="input-icon">
+                                    <i class="fas fa-users"></i>
+                                    <input type="number" name="pasajeros" id="cantidad_pasajeros" min="1" placeholder="Ej.: 15" required class="input">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="tipo_servicio" class="label">Tipo de servicio<span class="req">*</span></label>
+                                <select id="tipo_servicio" name="tipo_servicio" required class="input">
+                                    <option value="" disabled selected>Seleccione una opción</option>
+                                    <option value="Solo ida">Solo ida</option>
+                                    <option value="Ida y vuelta el mismo día">Ida y vuelta el mismo día</option>
+                                    <option value="Ida y vuelta en fechas diferentes">Ida y vuelta en fechas diferentes</option>
+                                    <option value="Transporte recurrente o empresarial">Transporte recurrente o empresarial</option>
+                                    <option value="Servicio a disposición por horas">Servicio a disposición por horas</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="motivo_viaje" class="label">Motivo del viaje<span class="req">*</span></label>
+                                <select id="motivo_viaje" name="motivo_viaje" required class="input">
+                                    <option value="" disabled selected>Seleccione una opción</option>
+                                    <option value="Excursión">Excursión</option>
+                                    <option value="Actividad empresarial">Actividad empresarial</option>
+                                    <option value="Actividad escolar o universitaria">Actividad escolar o universitaria</option>
+                                    <option value="Boda o evento privado">Boda o evento privado</option>
+                                    <option value="Actividad religiosa">Actividad religiosa</option>
+                                    <option value="Traslado al aeropuerto">Traslado al aeropuerto</option>
+                                    <option value="Traslado a hotel o resort">Traslado a hotel o resort</option>
+                                    <option value="Actividad familiar">Actividad familiar</option>
+                                    <option value="Transporte de empleados">Transporte de empleados</option>
+                                    <option value="Actividad deportiva">Actividad deportiva</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <div id="otro_motivo_box" class="hidden">
+                                <label for="otro_motivo" class="label">Especifique el motivo<span class="req">*</span></label>
+                                <input id="otro_motivo" name="otro_motivo" type="text" placeholder="Describa el motivo del viaje" class="input">
+                            </div>
+                            <div>
+                                <label for="equipaje" class="label">¿Viajará con equipaje?<span class="req">*</span></label>
+                                <select id="equipaje" name="equipaje" required class="input">
+                                    <option value="" disabled selected>Seleccione una opción</option>
+                                    <option value="No">No</option>
+                                    <option value="Sí, equipaje ligero">Sí, equipaje ligero</option>
+                                    <option value="Sí, maletas grandes">Sí, maletas grandes</option>
+                                    <option value="Sí, equipaje adicional o equipos">Sí, equipaje adicional o equipos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="carreton" class="label">¿Requiere carretón para equipaje extra?<span class="req">*</span></label>
+                                <select id="carreton" name="carreton" required class="input">
+                                    <option value="" disabled selected>Seleccione una opción</option>
+                                    <option value="No">No</option>
+                                    <option value="Si">Sí</option>
+                                    <option value="No estoy seguro">No estoy seguro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input type="hidden" name="estado" value="Pendiente">
+                        <input type="hidden" name="ida_vuelta" id="ida_vuelta">
+                    </section>
+
+                    <!-- 4. Fechas y horarios -->
+                    <section class="section" aria-labelledby="t-fechas">
+                        <div class="flex items-start gap-3 mb-6">
+                            <span class="step">4</span>
+                            <div>
+                                <h2 id="t-fechas" class="section-title">Fechas y horarios</h2>
+                                <p class="section-sub">Indique cuándo inicia y concluye el servicio.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="rounded-xl border border-slate-200 p-5">
+                                <p class="flex items-center gap-2 text-sm font-bold text-navy mb-4"><i class="fas fa-plane-departure text-amalfi-blue"></i> Salida / inicio</p>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="fecha_inicio" class="label">Fecha de inicio<span class="req">*</span></label>
+                                        <input type="date" name="fecha_inicio" id="fecha_inicio" required class="input">
+                                    </div>
+                                    <div>
+                                        <label for="hora_salida_h" class="label">Hora de recogida<span class="req">*</span></label>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <select id="hora_salida_h" class="input time-sel" aria-label="Hora" data-time="hora_salida"><option value="" disabled selected>Hora</option></select>
+                                            <select id="hora_salida_m" class="input time-sel" aria-label="Minutos" data-time="hora_salida"><option value="" disabled selected>Min</option></select>
+                                            <select id="hora_salida_p" class="input time-sel" aria-label="AM o PM" data-time="hora_salida"><option value="" disabled selected>AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select>
+                                        </div>
+                                        <input type="hidden" name="hora_salida" id="hora_salida">
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="retorno_box" class="rounded-xl border border-slate-200 p-5">
+                                <p class="flex items-center gap-2 text-sm font-bold text-navy mb-4"><i class="fas fa-plane-arrival text-amalfi-blue"></i> Retorno / conclusión</p>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="fecha_conclusion" class="label">Fecha de conclusión</label>
+                                        <input type="date" name="fecha_conclusion" id="fecha_conclusion" required class="input">
+                                    </div>
+                                    <div>
+                                        <label for="hora_retorno_h" class="label">Hora de retorno</label>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <select id="hora_retorno_h" class="input time-sel" aria-label="Hora" data-time="hora_retorno"><option value="" disabled selected>Hora</option></select>
+                                            <select id="hora_retorno_m" class="input time-sel" aria-label="Minutos" data-time="hora_retorno"><option value="" disabled selected>Min</option></select>
+                                            <select id="hora_retorno_p" class="input time-sel" aria-label="AM o PM" data-time="hora_retorno"><option value="" disabled selected>AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select>
+                                        </div>
+                                        <input type="hidden" name="hora_retorno" id="hora_retorno">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5. Ruta -->
+                    <section class="section" aria-labelledby="t-ruta">
+                        <div class="flex items-start gap-3 mb-6">
+                            <span class="step">5</span>
+                            <div>
+                                <h2 id="t-ruta" class="section-title">Ruta</h2>
+                                <p class="section-sub">Basta con el nombre del lugar; no necesita saber la provincia.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="rounded-xl border border-slate-200 p-5 space-y-4">
+                                <p class="flex items-center gap-2 text-sm font-bold text-navy"><span class="w-2.5 h-2.5 rounded-full bg-amalfi-blue"></span> Recogida</p>
+                                <div>
+                                    <label for="punto_recogida" class="label">Punto de recogida<span class="req">*</span></label>
+                                    <input id="punto_recogida" name="punto_recogida" type="text" placeholder="Ej.: Calle Duarte #25, sector Los Mina" required class="input">
+                                </div>
+                                <div>
+                                    <label for="referencia_recogida" class="label">Referencia (un lugar conocido cercano)<span class="req">*</span></label>
+                                    <input id="referencia_recogida" name="referencia_recogida" type="text" placeholder="Ej.: Frente a la farmacia Carol" required class="input">
+                                </div>
+                            </div>
+                            <div class="rounded-xl border border-slate-200 p-5 space-y-4">
+                                <p class="flex items-center gap-2 text-sm font-bold text-navy"><span class="w-2.5 h-2.5 rounded-full bg-amalfi-yellow ring-2 ring-amalfi-yellow/30"></span> Destino</p>
+                                <div>
+                                    <label for="destino" class="label">Lugar de destino<span class="req">*</span></label>
+                                    <input id="destino" name="destino" type="text" placeholder="Ej.: Hotel Barceló Bávaro Palace, Punta Cana" required class="input">
+                                </div>
+                                <div>
+                                    <label for="referencia_destino" class="label">Referencia del destino <span class="opt">(opcional)</span></label>
+                                    <input id="referencia_destino" name="referencia_destino" type="text" placeholder="Ej.: Entrada principal, al lado del parque" class="input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <label for="paradas_extra" class="label">Paradas extra <span class="opt">(opcional)</span></label>
+                            <textarea name="paradas_extra" id="paradas_extra" rows="2" placeholder="Describa si necesita paradas adicionales" class="input"></textarea>
+                            <p class="text-xs text-slate-500 mt-2"><i class="fas fa-info-circle mr-1"></i>Las paradas dentro de la ruta no tienen costo adicional. Para paradas fuera de ruta, consulte el costo adicional.</p>
+                        </div>
+                    </section>
+
+                    <!-- 6. Observaciones -->
+                    <section class="section" aria-labelledby="t-obs">
+                        <div class="flex items-start gap-3 mb-6">
+                            <span class="step">6</span>
+                            <div>
+                                <h2 id="t-obs" class="section-title">Observaciones</h2>
+                                <p class="section-sub">Cualquier detalle que nos ayude a preparar su cotización.</p>
+                            </div>
+                        </div>
+                        <label for="observaciones" class="label">Requerimientos especiales <span class="opt">(opcional)</span></label>
+                        <textarea id="observaciones" name="observaciones" rows="3" placeholder="Información adicional para preparar su cotización" class="input"></textarea>
+                    </section>
+
+                    <!-- Enviar -->
+                    <div class="pt-8 border-t border-slate-100 text-center">
+                        <button id="submitBtn" type="submit" class="btn-primary w-full md:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full font-bold text-base">
+                            <i class="fas fa-paper-plane"></i> Solicitar cotización
+                        </button>
+                        <p class="text-sm text-slate-500 mt-4">Al enviar, recibirá una confirmación y le contactaremos pronto.</p>
                     </div>
-
-                    <!-- Ruta -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    
-                    <div><label for="provincia_destino" class="block text-sm font-semibold text-gray-600 mb-1">Provincia de destino *</label><select id="provincia_destino" name="provincia_destino" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                                <option value="" disabled selected>Seleccione la provincia</option>
-                                <option>Distrito Nacional</option>
-                                <option>Santo Domingo</option>
-                                <option>Azua</option>
-                                <option>Bahoruco</option>
-                                <option>Barahona</option>
-                                <option>Dajabón</option>
-                                <option>Duarte</option>
-                                <option>El Seibo</option>
-                                <option>Elías Piña</option>
-                                <option>Espaillat</option>
-                                <option>Hato Mayor</option>
-                                <option>Hermanas Mirabal</option>
-                                <option>Independencia</option>
-                                <option>La Altagracia</option>
-                                <option>La Romana</option>
-                                <option>La Vega</option>
-                                <option>María Trinidad Sánchez</option>
-                                <option>Monseñor Nouel</option>
-                                <option>Monte Cristi</option>
-                                <option>Monte Plata</option>
-                                <option>Pedernales</option>
-                                <option>Peravia</option>
-                                <option>Puerto Plata</option>
-                                <option>Samaná</option>
-                                <option>San Cristóbal</option>
-                                <option>San José de Ocoa</option>
-                                <option>San Juan</option>
-                                <option>San Pedro de Macorís</option>
-                                <option>Sánchez Ramírez</option>
-                                <option>Santiago</option>
-                                <option>Santiago Rodríguez</option>
-                                <option>Valverde</option>
-                            </select></div>
-                    <div><label for="sector_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Sector o comunidad de recogida *</label><input id="sector_recogida" name="sector_recogida" type="text" required placeholder="Indique el sector o comunidad" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
-                    <div><label for="punto_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Punto de recogida *</label><input id="punto_recogida" name="punto_recogida" type="text" placeholder="Ej.: Calle Duarte #25, sector Los Mina" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
-                    <div><label for="destino" class="block text-sm font-semibold text-gray-600 mb-1">Lugar de destino *</label><input id="destino" name="destino" type="text" placeholder="Ej.: Hotel Barceló Bávaro Palace, Punta Cana" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
-                    <div class="md:col-span-2"><div><label for="referencia_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Referencia del punto de recogida (indique un lugar conocido cercano) *</label><input id="referencia_recogida" name="referencia_recogida" type="text" placeholder="Ej.: Frente a la farmacia Carol" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div></div>
-                    </div>
-
-                    <!-- Paradas Extra -->
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-600 mb-1">Paradas Extra (Opcional)</label>
-                        <textarea name="paradas_extra" id="paradas_extra" rows="2" placeholder="Describa si necesita paradas adicionales..." class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></textarea>
-                        <p class="text-xs text-gray-500 mt-1 italic">Nota: Las paradas dentro de la ruta no tienen costo adicional. Para paradas fuera de ruta, por favor, consulte el costo adicional.</p>
-                    </div>
-                </div>
-
-                <div class="mb-6"><label for="observaciones" class="block text-sm font-semibold text-gray-600 mb-1">Observaciones o requerimientos especiales (opcional)</label><textarea id="observaciones" name="observaciones" rows="3" placeholder="Información adicional para preparar su cotización" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></textarea></div>
-
-                <!-- Botón de Enviar -->
-                <div class="text-center mt-10">
-                    <button type="submit" class="btn-primary px-8 py-4 rounded-full font-bold text-lg shadow-lg flex items-center justify-center mx-auto w-full md:w-auto transform hover:scale-105 transition duration-300">
-                        <i class="fas fa-paper-plane mr-2"></i> Solicitar Cotización
-                    </button>
-                    <p class="text-sm text-gray-500 mt-3">Al enviar, recibirá una confirmación y le contactaremos pronto.</p>
-                </div>
-
+                </fieldset>
             </form>
         </div>
     </main>
 
-    <!-- Info & Contact Section -->
-    <section id="contacto" class="bg-gray-800 text-white py-12">
-        <div class="container mx-auto px-4">
+    <!-- Información y contacto -->
+    <section id="contacto" class="bg-navy text-white scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 py-16">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                
-                <!-- Info de Pago -->
                 <div>
-                    <h3 class="text-xl font-bold text-amalfi-yellow mb-4">Información Importante</h3>
-                    <ul class="space-y-4 text-gray-300">
-                        <li class="flex items-start">
-                            <i class="fas fa-money-bill-wave mt-1 mr-3 text-amalfi-blue"></i>
+                    <span class="text-xs font-semibold tracking-[.18em] uppercase text-amalfi-yellow">Antes de reservar</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-6">Información importante</h3>
+                    <ul class="space-y-5 text-slate-300">
+                        <li class="flex gap-4">
+                            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-money-bill-wave text-amalfi-yellow"></i></span>
                             <div>
-                                <strong class="text-white">Forma de Pago:</strong><br>
+                                <strong class="text-white block mb-1">Forma de pago</strong>
                                 Para reservar, confirme primero la disponibilidad y abone la mitad (50 %) del costo del servicio. El monto restante deberá estar pagado antes de iniciar el recorrido.
                             </div>
                         </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-file-invoice-dollar mt-1 mr-3 text-amalfi-blue"></i>
+                        <li class="flex gap-4">
+                            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-file-invoice-dollar text-amalfi-yellow"></i></span>
                             <div>
-                                <strong class="text-white">Facturación:</strong><br>
+                                <strong class="text-white block mb-1">Facturación</strong>
                                 Emitimos comprobante fiscal si es requerido (indicar en el formulario).
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-location-dot text-amalfi-yellow"></i></span>
+                            <div>
+                                <strong class="text-white block mb-1">Cobertura</strong>
+                                Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.
                             </div>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Info de Contacto -->
                 <div>
-                    <h3 class="text-xl font-bold text-amalfi-yellow mb-4">Contacto</h3>
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <p class="mb-2"><span class="text-gray-400">Coordinador del Servicio:</span><br><strong class="text-xl">Wilfrido Paula</strong></p>
-                        
-                        <p class="mb-2 mt-4 flex items-center">
-                            <i class="fas fa-phone-alt text-amalfi-yellow mr-3"></i> 
-                            <a href="tel:18094209224" class="hover:text-amalfi-yellow transition">+1 (809) 420-9224</a>
-                        </p>
-                        
-                        <div class="mt-6 border-t border-gray-600 pt-4">
-                            <p class="text-sm text-gray-300 mb-3">
-                                Siéntase libre de escribir por WhatsApp si tiene alguna inquietud o duda. Estaremos encantados de servirles.
-                            </p>
-                            <a href="https://wa.me/18099885237" target="_blank" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded transition">
-                                <i class="fab fa-whatsapp mr-2 text-xl"></i> Chat por WhatsApp
+                    <div class="rounded-2xl bg-white/[.06] border border-white/10 p-7">
+                        <span class="text-xs font-semibold tracking-[.18em] uppercase text-amalfi-yellow">Contacto</span>
+                        <p class="mt-4 text-slate-400 text-sm">Coordinador del servicio</p>
+                        <p class="text-2xl font-bold">Wilfrido Paula</p>
+                        <p class="mt-5 text-slate-400 text-sm">Teléfono de la oficina</p>
+                        <a href="tel:18095603012" class="mt-1 inline-flex items-center gap-3 text-lg hover:text-amalfi-yellow transition">
+                            <i class="fas fa-phone-alt text-amalfi-yellow"></i> (809) 560-3012
+                        </a>
+                        <div class="mt-6 pt-6 border-t border-white/10">
+                            <p class="text-sm text-slate-300 mb-4">Siéntase libre de escribir por WhatsApp si tiene alguna inquietud o duda. Estaremos encantados de servirles.</p>
+                            <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold py-3 px-6 rounded-full transition">
+                                <i class="fab fa-whatsapp text-xl"></i> Chat por WhatsApp
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="text-center mt-12 text-gray-500 text-sm border-t border-gray-700 pt-6">
+
+            <div class="text-center mt-14 pt-8 border-t border-white/10 text-slate-400 text-sm">
                 <p>Gracias por elegir nuestros servicios. ¡Esperamos brindarle una experiencia de viaje excepcional!</p>
-                <p class="mt-2">&copy; 2024 Transporte Empresarial Amalfi. Todos los derechos reservados.</p>
+                <p class="mt-2">&copy; <span id="year">2026</span> Transporte Empresarial Amalfi. Todos los derechos reservados.</p>
             </div>
         </div>
     </section>
 
-    <!-- Modal de Error -->
-    <div id="errorModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full text-center relative animate-bounce-in">
-            <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+    <!-- Modal de error -->
+    <div id="errorModal" class="fixed inset-0 bg-navy/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="errorTitle">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center animate-pop">
+            <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
                 <i class="fas fa-exclamation-triangle"></i>
             </div>
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">Hubo un error</h2>
-            <p class="text-gray-600 mb-6">No pudimos enviar el correo. Por favor, verifica tu conexión o contáctanos directamente por WhatsApp.</p>
-            <button onclick="closeErrorModal()" class="bg-red-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-700 transition w-full">Cerrar</button>
+            <h2 id="errorTitle" class="text-2xl font-bold text-navy mb-2">Hubo un error</h2>
+            <p class="text-slate-600 mb-6">No pudimos enviar su solicitud. Verifique su conexión o contáctenos directamente por WhatsApp.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="flex-1 bg-[#25D366] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1EBE5A] transition"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+                <button type="button" onclick="closeErrorModal()" class="flex-1 bg-slate-100 text-slate-700 px-6 py-3 rounded-full font-semibold hover:bg-slate-200 transition">Cerrar</button>
+            </div>
         </div>
     </div>
 
     <script>
-        function toggleRNC() {
-            const checkbox = document.getElementById('checkFactura');
-            const section = document.getElementById('rncSection');
-            const nombreEmpresa = document.getElementById('nombre_empresa');
-            const rncNumber = document.getElementById('rnc_numero');
-
-            if (checkbox.checked) {
-                section.classList.remove('hidden-field');
-                section.classList.add('visible-field');
-                nombreEmpresa.setAttribute('required', 'true');
-                rncNumber.setAttribute('required', 'true');
-            } else {
-                section.classList.remove('visible-field');
-                section.classList.add('hidden-field');
-                nombreEmpresa.removeAttribute('required');
-                rncNumber.removeAttribute('required');
-                nombreEmpresa.value = '';
-                rncNumber.value = '';
-            }
-        }
-
         const byId = id => document.getElementById(id);
+        const form = byId('quoteForm');
+
+        // Menú móvil
+        byId('menuBtn').addEventListener('click', () => {
+            const menu = byId('mobileMenu');
+            const open = menu.classList.toggle('hidden') === false;
+            byId('menuBtn').setAttribute('aria-expanded', open);
+        });
+        byId('mobileMenu').querySelectorAll('a').forEach(a => a.addEventListener('click', () => byId('mobileMenu').classList.add('hidden')));
+
+        byId('year').textContent = new Date().getFullYear();
+
+        // Zona de recogida: controla la cobertura y el bloqueo del formulario
+        const COBERTURA = {
+            gsd: 'Gran Santo Domingo',
+            aledana: 'Zona aledaña',
+            confirmar: 'Zona aledaña - sujeta a confirmación',
+            fuera: 'Fuera de cobertura'
+        };
+        function tipoZona() {
+            const opt = byId('zona_recogida').selectedOptions[0];
+            return opt && opt.dataset.tipo ? opt.dataset.tipo : '';
+        }
+        function syncZona() {
+            const tipo = tipoZona();
+            const permitida = tipo !== '' && tipo !== 'fuera';
+            const body = byId('formBody');
+            const estabaBloqueado = body.disabled;
+
+            body.disabled = !permitida;
+            body.classList.toggle('is-locked', !permitida);
+            byId('cobertura').value = COBERTURA[tipo] || '';
+
+            byId('avisoOk').classList.toggle('show', tipo === 'gsd' || tipo === 'aledana');
+            byId('avisoConfirmar').classList.toggle('show', tipo === 'confirmar');
+            byId('avisoFuera').classList.toggle('show', tipo === 'fuera');
+            byId('avisoBloqueo').classList.toggle('hidden', tipo !== '');
+            byId('zona_recogida').setCustomValidity(tipo === 'fuera' ? 'Esta zona está fuera de nuestra cobertura.' : '');
+
+            return estabaBloqueado && permitida;
+        }
+        byId('zona_recogida').addEventListener('change', () => {
+            const recienHabilitado = syncZona();
+            syncService();
+            if (recienHabilitado) {
+                setTimeout(() => byId('nombre_contacto').focus({ preventScroll: true }), 50);
+            }
+        });
+
+        // Facturación con comprobante fiscal
+        function toggleRNC() {
+            const checked = byId('checkFactura').checked;
+            const section = byId('rncSection');
+            const empresa = byId('nombre_empresa');
+            const rnc = byId('rnc_numero');
+            section.classList.toggle('hidden-field', !checked);
+            section.classList.toggle('visible-field', checked);
+            empresa.required = rnc.required = checked;
+            if (!checked) { empresa.value = ''; rnc.value = ''; }
+        }
+        byId('checkFactura').addEventListener('change', toggleRNC);
+
+        // Horas en formato de 12 horas (AM / PM)
+        const partesHora = base => ['_h', '_m', '_p'].map(k => byId(base + k));
+        function llenarHoras(base) {
+            const [h, m] = partesHora(base);
+            for (let i = 1; i <= 12; i++) h.add(new Option(String(i), String(i)));
+            for (let i = 0; i < 60; i += 5) { const v = String(i).padStart(2, '0'); m.add(new Option(v, v)); }
+        }
+        // Devuelve los minutos desde la medianoche, o null si falta algún dato
+        function minutosHora(base) {
+            const [h, m, p] = partesHora(base).map(el => el.value);
+            if (!h || !m || !p) return null;
+            return ((+h % 12) + (p === 'PM' ? 12 : 0)) * 60 + +m;
+        }
+        function syncHora(base) {
+            const [h, m, p] = partesHora(base);
+            if (h.value && !m.value) m.value = '00';
+            byId(base).value = minutosHora(base) === null ? '' : `${h.value}:${m.value} ${p.value}`;
+        }
+        ['hora_salida', 'hora_retorno'].forEach(llenarHoras);
+        partesHora('hora_salida').forEach(el => el.required = true);
+
+        // Validaciones del servicio, fechas, horarios y teléfono
         function syncService() {
-            const zona = byId('provincia');
-            const fuera = zona.value === 'fuera_cobertura';
-            const especial = zona.value === 'Villa Altagracia';
-            const aviso = byId('aviso_cobertura');
-            aviso.textContent = fuera ? 'Actualmente solo ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas. No podemos recibir solicitudes con salida fuera de nuestra cobertura.' : especial ? 'Las salidas desde Villa Altagracia están sujetas a confirmación previa.' : 'Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.';
-            aviso.classList.toggle('text-red-700', fuera);
-            byId('consulta_cobertura').classList.toggle('hidden', !fuera && !especial);
-            zona.setCustomValidity(fuera ? 'Seleccione una zona dentro de nuestra cobertura.' : '');
-            const grupo = zona.selectedOptions[0]?.parentElement?.label || '';
-            byId('provincia_recogida_real').value = !zona.value || fuera ? '' : zona.value === 'Distrito Nacional' ? 'Distrito Nacional' : grupo.includes('San Cristóbal') ? 'San Cristóbal' : grupo.includes('San Pedro de Macorís') ? 'San Pedro de Macorís' : grupo.includes('Monte Plata') ? 'Monte Plata' : 'Santo Domingo';
             const tipo = byId('tipo_servicio').value;
             const ida = tipo === 'Solo ida';
             const mismo = tipo === 'Ida y vuelta el mismo día';
             const diferente = tipo === 'Ida y vuelta en fechas diferentes';
-            const inicio = byId('fecha_inicio'), fin = byId('fecha_conclusion'), hora = byId('hora_retorno');
-            inicio.min = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+            const inicio = byId('fecha_inicio'), fin = byId('fecha_conclusion');
+            const horaRet = partesHora('hora_retorno');
+            syncHora('hora_salida');
+
+            inicio.min = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
             fin.min = inicio.value || inicio.min;
             fin.max = mismo ? inicio.value : '';
             if (mismo && inicio.value) fin.value = inicio.value;
+
             byId('retorno_box').classList.toggle('hidden', ida);
-            fin.disabled = hora.disabled = ida;
-            fin.required = hora.required = mismo || diferente;
-            if (ida) { fin.value = ''; hora.value = ''; }
+            fin.disabled = ida;
+            fin.required = mismo || diferente;
+            horaRet.forEach(el => { el.disabled = ida; el.required = mismo || diferente; });
+            if (ida) { fin.value = ''; horaRet.forEach(el => el.value = ''); }
+            syncHora('hora_retorno');
+            const salidaMin = minutosHora('hora_salida'), retornoMin = minutosHora('hora_retorno');
+
             fin.setCustomValidity(diferente && fin.value && fin.value <= inicio.value ? 'Seleccione una fecha posterior a la salida.' : '');
-            hora.setCustomValidity(!ida && fin.value && fin.value === inicio.value && hora.value && hora.value <= byId('hora_salida').value ? 'La hora de retorno debe ser posterior a la salida.' : '');
+            horaRet[0].setCustomValidity(!ida && fin.value && fin.value === inicio.value && salidaMin !== null && retornoMin !== null && retornoMin <= salidaMin ? 'La hora de retorno debe ser posterior a la salida.' : '');
             byId('ida_vuelta').value = mismo ? 'Si' : 'No';
+
             const otro = byId('motivo_viaje').value === 'Otro';
             byId('otro_motivo_box').classList.toggle('hidden', !otro);
             byId('otro_motivo').required = otro;
             byId('otro_motivo').disabled = !otro;
             if (!otro) byId('otro_motivo').value = '';
+
             const tel = byId('telefono');
             const digits = tel.value.replace(/\D/g, '');
             tel.setCustomValidity(tel.value && (!/^\+?[\d().\s-]+$/.test(tel.value) || digits.length < 10 || digits.length > 15) ? 'Ingrese un teléfono válido de 10 a 15 dígitos.' : '');
         }
-        byId('quoteForm').addEventListener('input', syncService);
-        byId('quoteForm').addEventListener('change', syncService);
+        form.addEventListener('input', syncService);
+        form.addEventListener('change', syncService);
+        syncZona();
         syncService();
 
-        async function handleSubmit(e) {
+        // Envío a Formspree
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            const form = e.target;
+            syncZona();
             syncService();
+
+            const tipo = tipoZona();
+            if (tipo === '' || tipo === 'fuera') {
+                byId('zona_recogida').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                byId('zona_recogida').reportValidity();
+                return;
+            }
             if (!form.reportValidity()) return;
+
             const data = new FormData(form);
-            const btn = form.querySelector('button[type="submit"]');
+            const btn = byId('submitBtn');
             const originalText = btn.innerHTML;
-            
-            // ¡OJO! PEGA TU ENLACE NUEVO JUSTO AQUÍ DEBAJO (ENTRE LAS COMILLAS SIMPLES)
-            const formspreeEndpoint = 'https://formspree.io/f/xbdadpyj'; 
+
+            const formspreeEndpoint = 'https://formspree.io/f/xbdadpyj';
 
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Enviando...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
 
             try {
                 const response = await fetch(formspreeEndpoint, {
                     method: 'POST',
                     body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
-
                 if (response.ok) {
                     window.location.assign('gracias.html');
                 } else {
-                    const errorData = await response.json();
+                    const errorData = await response.json().catch(() => ({}));
                     console.error('Error:', errorData);
-                    document.getElementById('errorModal').classList.remove('hidden');
+                    byId('errorModal').classList.remove('hidden');
                 }
             } catch (error) {
                 console.error('Error de red:', error);
-                document.getElementById('errorModal').classList.remove('hidden');
+                byId('errorModal').classList.remove('hidden');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalText;
             }
-        }
+        });
 
-        
         function closeErrorModal() {
-            document.getElementById('errorModal').classList.add('hidden');
+            byId('errorModal').classList.add('hidden');
         }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeErrorModal(); });
     </script>
 </body>
 </html>
