@@ -94,6 +94,43 @@
             
             <form id="quoteForm" onsubmit="handleSubmit(event)">
                 
+                <div class="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <h3 class="text-lg font-bold text-gray-700 mb-3">Cobertura del servicio</h3>
+                    <div><label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1">Zona de recogida *</label>
+                            <select id="provincia" name="zona_recogida" required aria-describedby="aviso_cobertura" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                                <option value="" disabled selected>Seleccione su zona de recogida</option>
+                                <optgroup label="Gran Santo Domingo">
+                                    <option value="Distrito Nacional">Distrito Nacional</option>
+                                    <option value="Santo Domingo Este">Santo Domingo Este</option>
+                                    <option value="Santo Domingo Norte">Santo Domingo Norte</option>
+                                    <option value="Santo Domingo Oeste">Santo Domingo Oeste</option>
+                                    <option value="Los Alcarrizos">Los Alcarrizos</option>
+                                    <option value="Pedro Brand">Pedro Brand</option>
+                                    <option value="San Antonio de Guerra">San Antonio de Guerra</option>
+                                    <option value="Boca Chica">Boca Chica</option>
+                                </optgroup>
+                                <optgroup label="Zona oeste — San Cristóbal">
+                                    <option value="Bajos de Haina">Bajos de Haina</option>
+                                    <option value="San Cristóbal">San Cristóbal</option>
+                                    <option value="Nigua">Nigua</option>
+                                    <option value="Villa Altagracia">Villa Altagracia (sujeto a confirmación)</option>
+                                </optgroup>
+                                <optgroup label="Zona este — San Pedro de Macorís">
+                                    <option value="Juan Dolio">Juan Dolio</option>
+                                    <option value="Guayacanes">Guayacanes</option>
+                                </optgroup>
+                                <optgroup label="Zona norte — Monte Plata">
+                                    <option value="Yamasá">Yamasá</option>
+                                    <option value="Bayaguana">Bayaguana</option>
+                                </optgroup>
+                                <option value="fuera_cobertura">Otra zona</option>
+                            </select>
+                            <p id="aviso_cobertura" role="status" class="text-sm text-gray-600 mt-2">Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.</p>
+                            <a id="consulta_cobertura" class="hidden text-sm font-semibold text-amalfi-blue underline mt-2" href="https://wa.me/18099885237" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                            <input type="hidden" name="provincia_recogida" id="provincia_recogida_real">
+                        </div>
+                </div>
+
                 <!-- Sección 1: Datos de Contacto -->
                 <div class="mb-8">
                     <h3 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2 flex items-center">
@@ -196,41 +233,7 @@
 
                     <!-- Ruta -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div><label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1">Provincia de recogida *</label><select id="provincia" name="provincia_recogida" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                                <option value="" disabled selected>Seleccione la provincia</option>
-                                <option>Distrito Nacional</option>
-                                <option>Santo Domingo</option>
-                                <option>Azua</option>
-                                <option>Bahoruco</option>
-                                <option>Barahona</option>
-                                <option>Dajabón</option>
-                                <option>Duarte</option>
-                                <option>El Seibo</option>
-                                <option>Elías Piña</option>
-                                <option>Espaillat</option>
-                                <option>Hato Mayor</option>
-                                <option>Hermanas Mirabal</option>
-                                <option>Independencia</option>
-                                <option>La Altagracia</option>
-                                <option>La Romana</option>
-                                <option>La Vega</option>
-                                <option>María Trinidad Sánchez</option>
-                                <option>Monseñor Nouel</option>
-                                <option>Monte Cristi</option>
-                                <option>Monte Plata</option>
-                                <option>Pedernales</option>
-                                <option>Peravia</option>
-                                <option>Puerto Plata</option>
-                                <option>Samaná</option>
-                                <option>San Cristóbal</option>
-                                <option>San José de Ocoa</option>
-                                <option>San Juan</option>
-                                <option>San Pedro de Macorís</option>
-                                <option>Sánchez Ramírez</option>
-                                <option>Santiago</option>
-                                <option>Santiago Rodríguez</option>
-                                <option>Valverde</option>
-                            </select></div>
+                    
                     <div><label for="provincia_destino" class="block text-sm font-semibold text-gray-600 mb-1">Provincia de destino *</label><select id="provincia_destino" name="provincia_destino" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
                                 <option value="" disabled selected>Seleccione la provincia</option>
                                 <option>Distrito Nacional</option>
@@ -266,6 +269,7 @@
                                 <option>Santiago Rodríguez</option>
                                 <option>Valverde</option>
                             </select></div>
+                    <div><label for="sector_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Sector o comunidad de recogida *</label><input id="sector_recogida" name="sector_recogida" type="text" required placeholder="Indique el sector o comunidad" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
                     <div><label for="punto_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Punto de recogida *</label><input id="punto_recogida" name="punto_recogida" type="text" placeholder="Ej.: Calle Duarte #25, sector Los Mina" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
                     <div><label for="destino" class="block text-sm font-semibold text-gray-600 mb-1">Lugar de destino *</label><input id="destino" name="destino" type="text" placeholder="Ej.: Hotel Barceló Bávaro Palace, Punta Cana" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
                     <div class="md:col-span-2"><div><label for="referencia_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Referencia del punto de recogida (indique un lugar conocido cercano) *</label><input id="referencia_recogida" name="referencia_recogida" type="text" placeholder="Ej.: Frente a la farmacia Carol" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div></div>
@@ -306,7 +310,7 @@
                             <i class="fas fa-money-bill-wave mt-1 mr-3 text-amalfi-blue"></i>
                             <div>
                                 <strong class="text-white">Forma de Pago:</strong><br>
-                                Se requiere un abono (Efectivo o Transferencia) para reservar. El % restante es pagadero el día del servicio y puede entregarse al chofer.
+                                Para reservar, confirme primero la disponibilidad y abone la mitad (50 %) del costo del servicio. El monto restante deberá estar pagado antes de iniciar el recorrido.
                             </div>
                         </li>
                         <li class="flex items-start">
@@ -349,18 +353,6 @@
         </div>
     </section>
 
-    <!-- Modal de Éxito -->
-    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full text-center relative animate-bounce-in">
-            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
-                <i class="fas fa-check"></i>
-            </div>
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">¡Solicitud Enviada!</h2>
-            <p class="text-gray-600 mb-6">Hemos recibido tu cotización correctamente. El equipo de Transporte Amalfi te responderá al correo electrónico en breve.</p>
-            <button onclick="closeModal()" class="bg-amalfi-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition w-full">Entendido</button>
-        </div>
-    </div>
-    
     <!-- Modal de Error -->
     <div id="errorModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full text-center relative animate-bounce-in">
@@ -397,6 +389,16 @@
 
         const byId = id => document.getElementById(id);
         function syncService() {
+            const zona = byId('provincia');
+            const fuera = zona.value === 'fuera_cobertura';
+            const especial = zona.value === 'Villa Altagracia';
+            const aviso = byId('aviso_cobertura');
+            aviso.textContent = fuera ? 'Actualmente solo ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas. No podemos recibir solicitudes con salida fuera de nuestra cobertura.' : especial ? 'Las salidas desde Villa Altagracia están sujetas a confirmación previa.' : 'Ofrecemos servicios con salida desde el Gran Santo Domingo y las zonas aledañas indicadas.';
+            aviso.classList.toggle('text-red-700', fuera);
+            byId('consulta_cobertura').classList.toggle('hidden', !fuera && !especial);
+            zona.setCustomValidity(fuera ? 'Seleccione una zona dentro de nuestra cobertura.' : '');
+            const grupo = zona.selectedOptions[0]?.parentElement?.label || '';
+            byId('provincia_recogida_real').value = !zona.value || fuera ? '' : zona.value === 'Distrito Nacional' ? 'Distrito Nacional' : grupo.includes('San Cristóbal') ? 'San Cristóbal' : grupo.includes('San Pedro de Macorís') ? 'San Pedro de Macorís' : grupo.includes('Monte Plata') ? 'Monte Plata' : 'Santo Domingo';
             const tipo = byId('tipo_servicio').value;
             const ida = tipo === 'Solo ida';
             const mismo = tipo === 'Ida y vuelta el mismo día';
@@ -452,11 +454,7 @@
                 });
 
                 if (response.ok) {
-                    document.getElementById('successModal').classList.remove('hidden');
-                    form.reset();
-                    document.getElementById('checkFactura').checked = false;
-                    toggleRNC();
-                    syncService();
+                    window.location.assign('gracias.html');
                 } else {
                     const errorData = await response.json();
                     console.error('Error:', errorData);
@@ -471,9 +469,6 @@
             }
         }
 
-        function closeModal() {
-            document.getElementById('successModal').classList.add('hidden');
-        }
         
         function closeErrorModal() {
             document.getElementById('errorModal').classList.add('hidden');
