@@ -108,7 +108,7 @@
                         <!-- Teléfono -->
                         <div>
                             <label class="block text-sm font-semibold text-gray-600 mb-1">Teléfono de Contacto</label>
-                            <input type="tel" name="telefono" id="telefono" placeholder="(809) 000-0000" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                            <input type="tel" name="telefono" id="telefono" placeholder="(809) 000-0000" required autocomplete="tel" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
                         </div>
                         <!-- Correo Electrónico -->
                         <div class="md:col-span-2">
@@ -155,31 +155,12 @@
                             <label class="block text-sm font-semibold text-gray-600 mb-1">Cantidad Pasajeros</label>
                             <input type="number" name="pasajeros" id="cantidad_pasajeros" min="1" placeholder="Ej: 15" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
                         </div>
-                        <!-- Ida y Vuelta -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Ida y Vuelta el mismo día</label>
-                            <select name="ida_vuelta" id="ida_vuelta" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                                <option value="Si">Sí</option>
-                                <option value="No">No</option>
-                            </select>
-                        </div>
-                        <!-- Servicio Carretón -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Servicio Carretón (Equipaje extra)</label>
-                            <select name="carreton" id="servicio_carreton" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                                <option value="No">No</option>
-                                <option value="Si">Sí</option>
-                            </select>
-                        </div>
-                        <!-- Estado -->
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1">Estado</label>
-                            <select name="estado" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition bg-gray-50 text-gray-600">
-                                <option value="Pendiente">Pendiente</option>
-                            </select>
-                        </div>
+<div><label for="tipo_servicio" class="block text-sm font-semibold text-gray-600 mb-1">Tipo de servicio *</label><select id="tipo_servicio" name="tipo_servicio" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="Solo ida">Solo ida</option><option value="Ida y vuelta el mismo día">Ida y vuelta el mismo día</option><option value="Ida y vuelta en fechas diferentes">Ida y vuelta en fechas diferentes</option><option value="Transporte recurrente o empresarial">Transporte recurrente o empresarial</option><option value="Servicio a disposición por horas">Servicio a disposición por horas</option></select></div><div><label for="motivo_viaje" class="block text-sm font-semibold text-gray-600 mb-1">Motivo del viaje *</label><select id="motivo_viaje" name="motivo_viaje" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="Excursión">Excursión</option><option value="Actividad empresarial">Actividad empresarial</option><option value="Actividad escolar o universitaria">Actividad escolar o universitaria</option><option value="Boda o evento privado">Boda o evento privado</option><option value="Actividad religiosa">Actividad religiosa</option><option value="Traslado al aeropuerto">Traslado al aeropuerto</option><option value="Traslado a hotel o resort">Traslado a hotel o resort</option><option value="Actividad familiar">Actividad familiar</option><option value="Transporte de empleados">Transporte de empleados</option><option value="Actividad deportiva">Actividad deportiva</option><option value="Otro">Otro</option></select></div><div><label for="equipaje" class="block text-sm font-semibold text-gray-600 mb-1">¿Viajará con equipaje? *</label><select id="equipaje" name="equipaje" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="No">No</option><option value="Sí, equipaje ligero">Sí, equipaje ligero</option><option value="Sí, maletas grandes">Sí, maletas grandes</option><option value="Sí, equipaje adicional o equipos">Sí, equipaje adicional o equipos</option></select></div><input type="hidden" name="estado" value="Pendiente"><input type="hidden" name="ida_vuelta" id="ida_vuelta">
                     </div>
 
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div id="otro_motivo_box" class="hidden"><div><label for="otro_motivo" class="block text-sm font-semibold text-gray-600 mb-1">Especifique el motivo</label><input id="otro_motivo" name="otro_motivo" type="text" placeholder="Describa el motivo del viaje"  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div></div>
+                    <div><label for="carreton" class="block text-sm font-semibold text-gray-600 mb-1">¿Requiere carretón para equipaje extra? *</label><select id="carreton" name="carreton" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"><option value="" disabled selected>Seleccione una opción</option><option value="No">No</option><option value="Si">Sí</option><option value="No estoy seguro">No estoy seguro</option></select></div></div>
                     <!-- Fechas y Horas -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <!-- Inicio -->
@@ -198,7 +179,7 @@
                         </div>
 
                         <!-- Retorno -->
-                        <div class="bg-gray-50 p-4 rounded-lg">
+                        <div id="retorno_box" class="bg-gray-50 p-4 rounded-lg">
                             <h4 class="font-semibold text-amalfi-blue mb-3">Retorno / Conclusión</h4>
                             <div class="space-y-3">
                                 <div>
@@ -215,9 +196,7 @@
 
                     <!-- Ruta -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div class="md:col-span-2">
-                            <label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map text-amalfi-blue"></i> Provincia de recogida *</label>
-                            <select id="provincia" name="provincia_recogida" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                    <div><label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1">Provincia de recogida *</label><select id="provincia" name="provincia_recogida" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
                                 <option value="" disabled selected>Seleccione la provincia</option>
                                 <option>Distrito Nacional</option>
                                 <option>Santo Domingo</option>
@@ -251,16 +230,45 @@
                                 <option>Santiago</option>
                                 <option>Santiago Rodríguez</option>
                                 <option>Valverde</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="punto_recogida" class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map-marker-alt text-green-500"></i> Punto de Recogida * <span class="font-normal">(Incluya una referencia de algún lugar conocido cercano a su ubicación).</span></label>
-                            <input type="text" name="punto_recogida" id="punto_recogida" placeholder="Ej.: Calle Duarte #25, sector Los Mina, frente a una farmacia." required minlength="15" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map-pin text-red-500"></i> Lugar de Destino</label>
-                            <input type="text" name="destino" id="destino" placeholder="Destino final..." required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
-                        </div>
+                            </select></div>
+                    <div><label for="provincia_destino" class="block text-sm font-semibold text-gray-600 mb-1">Provincia de destino *</label><select id="provincia_destino" name="provincia_destino" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                                <option value="" disabled selected>Seleccione la provincia</option>
+                                <option>Distrito Nacional</option>
+                                <option>Santo Domingo</option>
+                                <option>Azua</option>
+                                <option>Bahoruco</option>
+                                <option>Barahona</option>
+                                <option>Dajabón</option>
+                                <option>Duarte</option>
+                                <option>El Seibo</option>
+                                <option>Elías Piña</option>
+                                <option>Espaillat</option>
+                                <option>Hato Mayor</option>
+                                <option>Hermanas Mirabal</option>
+                                <option>Independencia</option>
+                                <option>La Altagracia</option>
+                                <option>La Romana</option>
+                                <option>La Vega</option>
+                                <option>María Trinidad Sánchez</option>
+                                <option>Monseñor Nouel</option>
+                                <option>Monte Cristi</option>
+                                <option>Monte Plata</option>
+                                <option>Pedernales</option>
+                                <option>Peravia</option>
+                                <option>Puerto Plata</option>
+                                <option>Samaná</option>
+                                <option>San Cristóbal</option>
+                                <option>San José de Ocoa</option>
+                                <option>San Juan</option>
+                                <option>San Pedro de Macorís</option>
+                                <option>Sánchez Ramírez</option>
+                                <option>Santiago</option>
+                                <option>Santiago Rodríguez</option>
+                                <option>Valverde</option>
+                            </select></div>
+                    <div><label for="punto_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Punto de recogida *</label><input id="punto_recogida" name="punto_recogida" type="text" placeholder="Ej.: Calle Duarte #25, sector Los Mina" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
+                    <div><label for="destino" class="block text-sm font-semibold text-gray-600 mb-1">Lugar de destino *</label><input id="destino" name="destino" type="text" placeholder="Ej.: Hotel Barceló Bávaro Palace, Punta Cana" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div>
+                    <div class="md:col-span-2"><div><label for="referencia_recogida" class="block text-sm font-semibold text-gray-600 mb-1">Referencia del punto de recogida (indique un lugar conocido cercano) *</label><input id="referencia_recogida" name="referencia_recogida" type="text" placeholder="Ej.: Frente a la farmacia Carol" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></div></div>
                     </div>
 
                     <!-- Paradas Extra -->
@@ -270,6 +278,8 @@
                         <p class="text-xs text-gray-500 mt-1 italic">Nota: Las paradas dentro de la ruta no tienen costo adicional. Para paradas fuera de ruta, por favor, consulte el costo adicional.</p>
                     </div>
                 </div>
+
+                <div class="mb-6"><label for="observaciones" class="block text-sm font-semibold text-gray-600 mb-1">Observaciones o requerimientos especiales (opcional)</label><textarea id="observaciones" name="observaciones" rows="3" placeholder="Información adicional para preparar su cotización" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition"></textarea></div>
 
                 <!-- Botón de Enviar -->
                 <div class="text-center mt-10">
@@ -385,10 +395,43 @@
             }
         }
 
+        const byId = id => document.getElementById(id);
+        function syncService() {
+            const tipo = byId('tipo_servicio').value;
+            const ida = tipo === 'Solo ida';
+            const mismo = tipo === 'Ida y vuelta el mismo día';
+            const diferente = tipo === 'Ida y vuelta en fechas diferentes';
+            const inicio = byId('fecha_inicio'), fin = byId('fecha_conclusion'), hora = byId('hora_retorno');
+            inicio.min = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+            fin.min = inicio.value || inicio.min;
+            fin.max = mismo ? inicio.value : '';
+            if (mismo && inicio.value) fin.value = inicio.value;
+            byId('retorno_box').classList.toggle('hidden', ida);
+            fin.disabled = hora.disabled = ida;
+            fin.required = hora.required = mismo || diferente;
+            if (ida) { fin.value = ''; hora.value = ''; }
+            fin.setCustomValidity(diferente && fin.value && fin.value <= inicio.value ? 'Seleccione una fecha posterior a la salida.' : '');
+            hora.setCustomValidity(!ida && fin.value && fin.value === inicio.value && hora.value && hora.value <= byId('hora_salida').value ? 'La hora de retorno debe ser posterior a la salida.' : '');
+            byId('ida_vuelta').value = mismo ? 'Si' : 'No';
+            const otro = byId('motivo_viaje').value === 'Otro';
+            byId('otro_motivo_box').classList.toggle('hidden', !otro);
+            byId('otro_motivo').required = otro;
+            byId('otro_motivo').disabled = !otro;
+            if (!otro) byId('otro_motivo').value = '';
+            const tel = byId('telefono');
+            const digits = tel.value.replace(/\D/g, '');
+            tel.setCustomValidity(tel.value && (!/^\+?[\d().\s-]+$/.test(tel.value) || digits.length < 10 || digits.length > 15) ? 'Ingrese un teléfono válido de 10 a 15 dígitos.' : '');
+        }
+        byId('quoteForm').addEventListener('input', syncService);
+        byId('quoteForm').addEventListener('change', syncService);
+        syncService();
+
         async function handleSubmit(e) {
             e.preventDefault();
             
             const form = e.target;
+            syncService();
+            if (!form.reportValidity()) return;
             const data = new FormData(form);
             const btn = form.querySelector('button[type="submit"]');
             const originalText = btn.innerHTML;
@@ -413,6 +456,7 @@
                     form.reset();
                     document.getElementById('checkFactura').checked = false;
                     toggleRNC();
+                    syncService();
                 } else {
                     const errorData = await response.json();
                     console.error('Error:', errorData);
