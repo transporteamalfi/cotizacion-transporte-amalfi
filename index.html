@@ -215,9 +215,47 @@
 
                     <!-- Ruta -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="md:col-span-2">
+                            <label for="provincia" class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map text-amalfi-blue"></i> Provincia de recogida *</label>
+                            <select id="provincia" name="provincia_recogida" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                                <option value="" disabled selected>Seleccione la provincia</option>
+                                <option>Distrito Nacional</option>
+                                <option>Santo Domingo</option>
+                                <option>Azua</option>
+                                <option>Bahoruco</option>
+                                <option>Barahona</option>
+                                <option>Dajabón</option>
+                                <option>Duarte</option>
+                                <option>El Seibo</option>
+                                <option>Elías Piña</option>
+                                <option>Espaillat</option>
+                                <option>Hato Mayor</option>
+                                <option>Hermanas Mirabal</option>
+                                <option>Independencia</option>
+                                <option>La Altagracia</option>
+                                <option>La Romana</option>
+                                <option>La Vega</option>
+                                <option>María Trinidad Sánchez</option>
+                                <option>Monseñor Nouel</option>
+                                <option>Monte Cristi</option>
+                                <option>Monte Plata</option>
+                                <option>Pedernales</option>
+                                <option>Peravia</option>
+                                <option>Puerto Plata</option>
+                                <option>Samaná</option>
+                                <option>San Cristóbal</option>
+                                <option>San José de Ocoa</option>
+                                <option>San Juan</option>
+                                <option>San Pedro de Macorís</option>
+                                <option>Sánchez Ramírez</option>
+                                <option>Santiago</option>
+                                <option>Santiago Rodríguez</option>
+                                <option>Valverde</option>
+                            </select>
+                        </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map-marker-alt text-green-500"></i> Punto de Recogida</label>
-                            <input type="text" name="punto_recogida" id="punto_recogida" placeholder="Dirección completa..." required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
+                            <label for="punto_recogida" class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map-marker-alt text-green-500"></i> Punto de Recogida * <span class="font-normal">(Incluya una referencia de algún lugar conocido cercano a su ubicación).</span></label>
+                            <input type="text" name="punto_recogida" id="punto_recogida" placeholder="Ej.: Calle Duarte #25, sector Los Mina, frente a una farmacia." required minlength="15" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-amalfi-blue focus:ring-2 focus:ring-blue-100 outline-none transition">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-gray-600 mb-1"><i class="fas fa-map-pin text-red-500"></i> Lugar de Destino</label>
