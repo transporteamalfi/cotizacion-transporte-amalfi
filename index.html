@@ -121,7 +121,7 @@
             <span class="hidden sm:inline"><i class="fas fa-location-dot text-amalfi-yellow mr-1.5"></i> Salidas desde el Gran Santo Domingo y zonas aledañas</span>
             <div class="flex items-center gap-5 ml-auto">
                 <a href="tel:18095603012" class="hover:text-white transition"><i class="fas fa-phone-alt mr-1.5"></i>(809) 560-3012</a>
-                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fab fa-whatsapp mr-1.5"></i>WhatsApp</a>
+                <a href="https://wa.me/message/IV6KUI5H34MJC1" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fab fa-whatsapp mr-1.5"></i>WhatsApp</a>
             </div>
         </div>
     </div>
@@ -261,7 +261,7 @@
                             <i class="fas fa-circle-xmark"></i>
                             <div>
                                 <strong>Zona fuera de cobertura.</strong> Nuestros servicios tienen salida únicamente desde el Gran Santo Domingo y las zonas aledañas indicadas, por lo que no es posible enviar esta solicitud.
-                                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="block mt-2 font-semibold underline underline-offset-2">¿Tiene alguna duda? Escríbanos por WhatsApp</a>
+                                <a href="https://wa.me/message/IV6KUI5H34MJC1" target="_blank" rel="noopener" class="block mt-2 font-semibold underline underline-offset-2">¿Tiene alguna duda? Escríbanos por WhatsApp</a>
                             </div>
                         </div>
                         <p id="avisoBloqueo" class="text-sm text-slate-500 flex items-center gap-2">
@@ -550,15 +550,13 @@
                 <div>
                     <div class="rounded-2xl bg-white/[.06] border border-white/10 p-7">
                         <span class="text-xs font-semibold tracking-[.18em] uppercase text-amalfi-yellow">Contacto</span>
-                        <p class="mt-4 text-slate-400 text-sm">Coordinador del servicio</p>
-                        <p class="text-2xl font-bold">Wilfrido Paula</p>
-                        <p class="mt-5 text-slate-400 text-sm">Teléfono de la oficina</p>
+                        <p class="mt-4 text-slate-400 text-sm">Teléfono de la oficina</p>
                         <a href="tel:18095603012" class="mt-1 inline-flex items-center gap-3 text-lg hover:text-amalfi-yellow transition">
                             <i class="fas fa-phone-alt text-amalfi-yellow"></i> (809) 560-3012
                         </a>
                         <div class="mt-6 pt-6 border-t border-white/10">
                             <p class="text-sm text-slate-300 mb-4">Siéntase libre de escribir por WhatsApp si tiene alguna inquietud o duda. Estaremos encantados de servirles.</p>
-                            <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold py-3 px-6 rounded-full transition">
+                            <a href="https://wa.me/message/IV6KUI5H34MJC1" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold py-3 px-6 rounded-full transition">
                                 <i class="fab fa-whatsapp text-xl"></i> Chat por WhatsApp
                             </a>
                         </div>
@@ -582,7 +580,7 @@
             <h2 id="errorTitle" class="text-2xl font-bold text-navy mb-2">Hubo un error</h2>
             <p class="text-slate-600 mb-6">No pudimos enviar su solicitud. Verifique su conexión o contáctenos directamente por WhatsApp.</p>
             <div class="flex flex-col sm:flex-row gap-3">
-                <a href="https://wa.me/message/IV6KUI5H34MJ" target="_blank" rel="noopener" class="flex-1 bg-[#25D366] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1EBE5A] transition"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+                <a href="https://wa.me/message/IV6KUI5H34MJC1" target="_blank" rel="noopener" class="flex-1 bg-[#25D366] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1EBE5A] transition"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
                 <button type="button" onclick="closeErrorModal()" class="flex-1 bg-slate-100 text-slate-700 px-6 py-3 rounded-full font-semibold hover:bg-slate-200 transition">Cerrar</button>
             </div>
         </div>
@@ -715,6 +713,48 @@
         syncZona();
         syncService();
 
+        // Correo de Formspree: asunto con datos clave y campos en un orden fácil de leer
+        const fechaRD = v => { const m = (v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || ''); };
+        const horaRD = v => (v || '').replace(/\s*AM$/i, ' a. m.').replace(/\s*PM$/i, ' p. m.');
+        function armarCorreo(fd) {
+            const g = k => (fd.get(k) || '').toString().trim();
+            const motivo = g('motivo_viaje') === 'Otro' && g('otro_motivo') ? g('otro_motivo') : g('motivo_viaje');
+            const quien = g('empresa') ? `${g('empresa')} – ${g('nombre')}` : g('nombre');
+            const confirmar = /confirmaci/i.test(g('cobertura')) ? '[Confirmar zona] ' : '';
+
+            const correo = {
+                _subject: `${confirmar}Cotización | ${quien} | ${g('pasajeros')} pasajeros | ${fechaRD(g('fecha_inicio'))} | ${g('zona_recogida')} → ${g('destino')}`,
+                _replyto: g('email')
+            };
+            const campos = [
+                ['Persona de contacto', g('nombre')],
+                ['Teléfono', g('telefono')],
+                ['Correo', g('email')],
+                ['Requiere factura', g('requiere_factura') ? 'Sí' : 'No'],
+                ['Empresa / razón social', g('empresa')],
+                ['RNC', g('rnc')],
+                ['Cantidad de pasajeros', g('pasajeros')],
+                ['Tipo de servicio', g('tipo_servicio')],
+                ['Motivo del viaje', motivo],
+                ['Equipaje', g('equipaje')],
+                ['Carretón', g('carreton') === 'Si' ? 'Sí' : g('carreton')],
+                ['Fecha de salida', fechaRD(g('fecha_inicio'))],
+                ['Hora de recogida', horaRD(g('hora_salida'))],
+                ['Fecha de regreso', fechaRD(g('fecha_conclusion'))],
+                ['Hora de retorno', horaRD(g('hora_retorno'))],
+                ['Zona de recogida', g('zona_recogida')],
+                ['Cobertura', g('cobertura')],
+                ['Punto de recogida', g('punto_recogida')],
+                ['Referencia de recogida', g('referencia_recogida')],
+                ['Destino', g('destino')],
+                ['Referencia del destino', g('referencia_destino')],
+                ['Paradas extra', g('paradas_extra')],
+                ['Observaciones', g('observaciones')]
+            ];
+            campos.forEach(([etiqueta, valor]) => { if (valor) correo[etiqueta] = valor; });
+            return correo;
+        }
+
         // Envío a Formspree
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -741,8 +781,8 @@
             try {
                 const response = await fetch(formspreeEndpoint, {
                     method: 'POST',
-                    body: data,
-                    headers: { 'Accept': 'application/json' }
+                    body: JSON.stringify(armarCorreo(data)),
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
                 });
                 if (response.ok) {
                     window.location.assign('gracias.html');
