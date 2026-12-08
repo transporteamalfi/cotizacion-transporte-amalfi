@@ -713,43 +713,55 @@
         syncZona();
         syncService();
 
-        // Correo de Formspree: asunto con datos clave y campos en un orden fácil de leer
+        // Correo de Formspree: asunto con datos clave y resumen breve, en el orden que se usa para cotizar
         const fechaRD = v => { const m = (v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || ''); };
+        const fechaLarga = v => {
+            const m = (v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return v || '';
+            const t = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+            return t.charAt(0).toUpperCase() + t.slice(1);
+        };
         const horaRD = v => (v || '').replace(/\s*AM$/i, ' a. m.').replace(/\s*PM$/i, ' p. m.');
         function armarCorreo(fd) {
             const g = k => (fd.get(k) || '').toString().trim();
             const motivo = g('motivo_viaje') === 'Otro' && g('otro_motivo') ? g('otro_motivo') : g('motivo_viaje');
             const quien = g('empresa') ? `${g('empresa')} – ${g('nombre')}` : g('nombre');
-            const confirmar = /confirmaci/i.test(g('cobertura')) ? '[Confirmar zona] ' : '';
+            const confirmar = /confirmaci/i.test(g('cobertura'));
+
+            const carreton = { 'Si': 'Sí necesita carretón', 'No': 'No necesita carretón', 'No estoy seguro': 'No está seguro si necesita carretón' }[g('carreton')] || g('carreton');
+            const equipaje = g('equipaje') === 'No' ? 'No llevará equipaje' : g('equipaje').replace(/^Sí,\s*/, 'Llevará ');
+
+            const ini = g('fecha_inicio'), fin = g('fecha_conclusion');
+            const mismoDia = !fin || fin === ini;
+
+            let factura = 'No necesita factura con comprobante fiscal';
+            if (g('requiere_factura')) factura = `Sí, a nombre de ${g('empresa') || '(sin indicar)'}, RNC ${g('rnc') || '(sin indicar)'}`;
 
             const correo = {
-                _subject: `${confirmar}Cotización | ${quien} | ${g('pasajeros')} pasajeros | ${fechaRD(g('fecha_inicio'))} | ${g('zona_recogida')} → ${g('destino')}`,
-                _replyto: g('email')
+                _subject: `${confirmar ? '[Confirmar zona] ' : ''}Cotización | ${quien} | ${g('pasajeros')} pasajeros | ${fechaRD(ini)} | ${g('zona_recogida')} → ${g('destino')}`
             };
             const campos = [
-                ['Persona de contacto', g('nombre')],
-                ['Teléfono', g('telefono')],
-                ['Correo', g('email')],
-                ['Requiere factura', g('requiere_factura') ? 'Sí' : 'No'],
-                ['Empresa / razón social', g('empresa')],
-                ['RNC', g('rnc')],
-                ['Cantidad de pasajeros', g('pasajeros')],
-                ['Tipo de servicio', g('tipo_servicio')],
-                ['Motivo del viaje', motivo],
-                ['Equipaje', g('equipaje')],
-                ['Carretón', g('carreton') === 'Si' ? 'Sí' : g('carreton')],
-                ['Fecha de salida', fechaRD(g('fecha_inicio'))],
-                ['Hora de recogida', horaRD(g('hora_salida'))],
-                ['Fecha de regreso', fechaRD(g('fecha_conclusion'))],
-                ['Hora de retorno', horaRD(g('hora_retorno'))],
-                ['Zona de recogida', g('zona_recogida')],
-                ['Cobertura', g('cobertura')],
-                ['Punto de recogida', g('punto_recogida')],
+                ['Pasajeros', `${g('pasajeros')} personas`],
+                ['Carretón', carreton],
+                ['Recogida', `${g('punto_recogida')} (${g('zona_recogida')})`],
                 ['Referencia de recogida', g('referencia_recogida')],
+                ['Atención', confirmar ? 'Zona de recogida sujeta a confirmación' : ''],
                 ['Destino', g('destino')],
-                ['Referencia del destino', g('referencia_destino')],
-                ['Paradas extra', g('paradas_extra')],
-                ['Observaciones', g('observaciones')]
+                ['Referencia del destino', g('referencia_destino') || 'No indicó'],
+                [mismoDia ? 'Fecha' : 'Fecha de salida', fechaLarga(ini)],
+                ['Fecha de regreso', mismoDia ? '' : fechaLarga(fin)],
+                ['Hora de recogida', horaRD(g('hora_salida'))],
+                ['Hora de regreso', horaRD(g('hora_retorno'))],
+                ['Paradas extra', g('paradas_extra') || 'Ninguna'],
+                ['Cliente', g('nombre')],
+                ['Teléfono', g('telefono')],
+                ['email', g('email')],
+                ['Factura', factura],
+                ['Empresa', !g('requiere_factura') ? g('empresa') : ''],
+                ['Motivo del viaje', motivo],
+                ['Tipo de servicio', g('tipo_servicio')],
+                ['Equipaje', equipaje],
+                ['Observaciones', g('observaciones') || 'Ninguna']
             ];
             campos.forEach(([etiqueta, valor]) => { if (valor) correo[etiqueta] = valor; });
             return correo;
